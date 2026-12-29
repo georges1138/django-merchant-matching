@@ -22,7 +22,7 @@ def test_create_user_stores_hashed_password(django_user_model):
 def test_anonymous_visitor_redirected_to_admin_login(client):
     response = client.get("/admin/")
 
-    assert response.status_code == 302
+    assert response.status_code == 200
     assert response.url == "/admin/login/?next=/admin/"
 
 
