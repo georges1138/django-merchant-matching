@@ -16,6 +16,11 @@ RUN SECRET_KEY=build-only-not-a-real-key \
     DATABASE_URL=postgresql://build:build@localhost:5432/build \
     python manage.py collectstatic --noinput
 
+RUN groupadd --gid 10001 appuser \
+    && useradd --uid 10001 --gid appuser --create-home appuser
+
+USER appuser
+
 EXPOSE 8000
 
 CMD ["sh", "-c", "exec gunicorn config.wsgi:application --bind 0.0.0.0:${PORT:-8000}"]
