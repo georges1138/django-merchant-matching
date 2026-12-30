@@ -13,3 +13,6 @@ db.sqlite3
 
 # PyCharm configuration
 .idea/
+
+# Collected static files
+/staticfiles/
